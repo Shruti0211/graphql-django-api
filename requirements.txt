@@ -1,0 +1,4 @@
+django
+strawberry-graphql
+django-cors-headers
+strawberry-graphql-django-0.67.2
