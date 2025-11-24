@@ -36,6 +36,15 @@ class Mutation:
     def add_book(self, title: str) -> Book:
         book = BookModel.objects.create(title=title)
         return book
+    
+    @strawberry.mutation
+    def delete_book(self, id: int) -> bool:
+        try:
+            book = BookModel.objects.get(id=id)
+            book.delete()
+            return True
+        except BookModel.DoesNotExist:
+            return False
 
 
 schema = strawberry.Schema(query=Query, mutation=Mutation)
